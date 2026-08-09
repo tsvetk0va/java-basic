@@ -42,17 +42,15 @@ public class ProductPrices {
 Остаток бюджета: 150.03
 Не куплено: 2 товара*/
 
-        int productCount = 1;
-        int productIndex = 0;
-        double totalPrice = prices.get(productIndex);
+        int productCount = 0;
+        double totalPrice = 0.00;
 
-        while (budget >= totalPrice && productIndex < prices.size()) {
-            System.out.println("Куплено: " + productCount + " товар(а) на сумму " + totalPrice);
-            System.out.println("Остаток бюджета: " + (budget - totalPrice));
-            System.out.println("Не куплено: " + ((prices.size() - 1) - productIndex) + " товара");
+        while (productCount < prices.size() && budget >= totalPrice + prices.get(productCount)){
+            totalPrice += prices.get(productCount);
             productCount++;
-            productIndex++;
-            totalPrice += prices.get(productIndex);
         }
+        System.out.println("Куплено: " + productCount + " товар(а) на сумму " + totalPrice);
+        System.out.println("Остаток бюджета: " + (budget - totalPrice));
+        System.out.println("Не куплено: " + (prices.size() - productCount) + " товара");
     }
 }
